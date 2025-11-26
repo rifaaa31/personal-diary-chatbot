@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <h2 class="mb-3">Your Diary Entries 📖</h2>
+    <p class="text-muted mb-4">Read back what you have shared with your diary.</p>
+
+    {% if entries %}
+      <div class="list-group">
+        {% for id, date, text, mood in entries %}
+          <div class="list-group-item mb-3 shadow-sm rounded-4 border-0 entry-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <small class="text-muted">{{ date }}</small>
+              <span class="badge bg-dark-subtle text-dark">
+                Mood: <strong>{{ mood }}</strong>
+              </span>
+            </div>
+            <p class="mb-0" style="white-space: pre-wrap;">{{ text }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info shadow-sm">
+        You haven't written anything yet. Start by adding your first entry on the <a href="{{ url_for('index') }}">Write</a> page.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
